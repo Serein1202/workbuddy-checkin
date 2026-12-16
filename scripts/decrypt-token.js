@@ -186,6 +186,32 @@ const GET_AT_REST_SECRET_SCRIPT =
   '  process.exit(1);' +
   '}';
 
+// WorkBuddy 新版安装器使用版本化目录（<安装根>\versions\<版本>\WorkBuddy-app.exe），
+// 安装根目录下的 WorkBuddy.exe 只是启动器 stub —— 以纯 Node 模式调用它拿不到静态钥
+// （返回非 44 字符 base64，报「非预期的静态钥格式」）。因此优先枚举版本目录里的真实主程序，
+// 新版本优先，跳过 .x.stub 之类的隐藏暂存目录。
+function pushVersionedBinaries(out, installRoot) {
+  const versionsDir = path.join(installRoot, "versions");
+  let names = [];
+  try {
+    names = fs.readdirSync(versionsDir);
+  } catch (e) {
+    return;
+  }
+  names = names
+    .filter((n) => n && !n.startsWith("."))
+    .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+  for (const name of names) {
+    const dir = path.join(versionsDir, name);
+    for (const exe of ["WorkBuddy-app.exe", "WorkBuddy.exe"]) {
+      const p = path.join(dir, exe);
+      try {
+        if (fs.statSync(p).isFile()) out.push(p);
+      } catch (e) { /* 跳过不存在的候选 */ }
+    }
+  }
+}
+
 // WorkBuddy 定制 Electron 二进制候选路径（信封解密需要它的原生绑定取静态钥）
 function workbuddyBinaryCandidates() {
   const out = [];
@@ -213,10 +239,16 @@ function workbuddyBinaryCandidates() {
     const la = process.env.LOCALAPPDATA || "";
     const pf = process.env.ProgramFiles || "C:\\Program Files";
     const pf86 = process.env["ProgramFiles(x86)"] || "C:\\Program Files (x86)";
-    if (la) out.push(path.join(la, "Programs", "WorkBuddy", "WorkBuddy.exe"));
-    out.push(path.join(pf, "WorkBuddy", "WorkBuddy.exe"));
-    out.push(path.join(pf86, "WorkBuddy", "WorkBuddy.exe"));
-    if (la) out.push(path.join(la, "WorkBuddy", "WorkBuddy.exe"));
+    // 版本化布局优先（真实 Electron 主程序在 versions\<ver>\WorkBuddy-app.exe），
+    // 旧版/扁平安装的根目录 WorkBuddy.exe 仅作回退。
+    const roots = [];
+    if (la) roots.push(path.join(la, "Programs", "WorkBuddy"));
+    roots.push(path.join(pf, "WorkBuddy"), path.join(pf86, "WorkBuddy"));
+    if (la) roots.push(path.join(la, "WorkBuddy"));
+    for (const root of roots) {
+      pushVersionedBinaries(out, root);
+      out.push(path.join(root, "WorkBuddy.exe"));
+    }
   } else {
     // Linux：桌面端主二进制的常见安装位置（未尽列举，可用环境变量指定）
     out.push("/usr/share/workbuddy/workbuddy", "/opt/WorkBuddy/workbuddy", "/usr/bin/workbuddy");

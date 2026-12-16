@@ -22,3 +22,6 @@ desktop.ini
 
 # 临时文件
 *.tmp
+
+# WorkBuddy workspace local data (memory etc.), keep untracked
+.workbuddy/

@@ -1,16 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: c24c66f571a941975f0cfa91c4043623_51f7351bbbaf11f19ba1525400638852
-    ReservedCode1: aU9J97NgPVjdwtmmF/gMh2wN7EgDEFjzNYkcVwTWek+UZufm+NzHHkxYO3KNHHzGT5PL3BKE4yOG7CqopdZ8bR1lcUEtNu6ORrHMMDkmLIPf1iiCeMtrtX3ACRBv4VYVBEOtTn1N9K3dSvsQzoy9v6fUw+mRZj8pcAn57M5t/ZzTxgxsMsYyG0yhUJQ=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: c24c66f571a941975f0cfa91c4043623_51f7351bbbaf11f19ba1525400638852
-    ReservedCode2: aU9J97NgPVjdwtmmF/gMh2wN7EgDEFjzNYkcVwTWek+UZufm+NzHHkxYO3KNHHzGT5PL3BKE4yOG7CqopdZ8bR1lcUEtNu6ORrHMMDkmLIPf1iiCeMtrtX3ACRBv4VYVBEOtTn1N9K3dSvsQzoy9v6fUw+mRZj8pcAn57M5t/ZzTxgxsMsYyG0yhUJQ=
----
-
-
-
 # 变更日志
 
 ## [1.3.0] - 2026-09-29
@@ -223,5 +210,3 @@ Issue #73 与 PR #74 原文断言「APISIX 网关只在 `/v2/billing/meter/*` �
 - 本 skill 等价于「每天手动点一次领取今日礼包」，仅操作本机当前登录用户自己的 WorkBuddy 账户
 - 请勿用于他人账户、批量注册刷分或任何违反 WorkBuddy 用户协议的用途
 - 使用者需自行承担使用风险，确保来源可信
-*（内容由AI生成，仅供参考）*
-*（内容由AI生成，仅供参考）*

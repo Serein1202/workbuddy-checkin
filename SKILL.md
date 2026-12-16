@@ -1,22 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: c24c66f571a941975f0cfa91c4043623_50524e6abbaf11f1a1bf52540064ee0f
-    ReservedCode1: KKo8t/QYVChZLyEgGJu0T+mWIKj0dHB3GDoFzDUgFa1SfhjYQnyj6qnRTCof9fuc3GXwdvtehbkESwRMPxF6AVm/7Of1a0K3Ka/dILc0eVdumwj+6btwWDTiOaFwqE0oUb6ebU7Yhx5yJ0LnN373/96iWZGortDW0//DWrJ9ZNC00EoORea+stSGm3E=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: c24c66f571a941975f0cfa91c4043623_50524e6abbaf11f1a1bf52540064ee0f
-    ReservedCode2: KKo8t/QYVChZLyEgGJu0T+mWIKj0dHB3GDoFzDUgFa1SfhjYQnyj6qnRTCof9fuc3GXwdvtehbkESwRMPxF6AVm/7Of1a0K3Ka/dILc0eVdumwj+6btwWDTiOaFwqE0oUb6ebU7Yhx5yJ0LnN373/96iWZGortDW0//DWrJ9ZNC00EoORea+stSGm3E=
----
-
-
-
-
-
-
-
-
-
 # WorkBuddy 每日积分签到
 
 自动领取 WorkBuddy 每日积分（100 积分/天，连续第 7 天 1000 积分）。
@@ -414,7 +395,3 @@ $env:TG_CHAT_ID   = "<你的 chat id>"
 | 网络访问 | 默认仅 `copilot.tencent.com` 官方签到接口；推送状态为「已启用」时额外访问 `api.telegram.org`（可经 `TG_PROXY` 等代理），首次配置时发送一条测试消息 | 不访问任何其他域名；未配置凭据或状态为「已拒绝」（`WB_CHECKIN_TELEGRAM=0`）时不发起该请求 |
 | 环境变量读取 | `WB_CHECKIN_*`（Node/WorkBuddy/Electron 路径、应用名、错峰、回退开关、推送开关与超时）及 `TG_BOT_TOKEN` / `TG_CHAT_ID` / `TG_PROXY`（并回退读取 `HTTPS_PROXY` / `ALL_PROXY` / `HTTP_PROXY` 及其小写形式） | 均为本机用户显式配置 |
 | 定时任务 | 由用户显式配置 crontab / launchd / 任务计划程序 | skill 不自动写入系统定时 |
-*（内容由AI生成，仅供参考）*
-*（内容由AI生成，仅供参考）*
-*（内容由AI生成，仅供参考）*
-*（内容由AI生成，仅供参考）*
